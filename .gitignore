@@ -3,6 +3,11 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Data
+AGB_test_set/
+AGB_test_set.zip
+AGB_training_set/
+AGB_training_set.zip
 # C extensions
 *.so
 
