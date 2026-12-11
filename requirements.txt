@@ -1,0 +1,13 @@
+# Python 3.10 or newer. Tested with Python 3.13 and the versions in brackets (laptop, CPU),
+# and with Python 3.10.4 on SCITAS izar (numpy 2.2.6, scipy 1.15.3, tifffile 2025.5.10, CUDA builds of torch).
+numpy>=1.26          # 2.3.4
+pandas>=2.1          # 2.3.3
+scipy>=1.11          # 1.16.2
+scikit-learn>=1.4    # 1.7.2
+scikit-image>=0.22   # 0.25.2
+tifffile>=2023.7     # 2025.10.16
+matplotlib>=3.8      # 3.10.7
+tqdm>=4.66           # 4.67.1
+torch>=2.3           # 2.9.0
+torchvision>=0.18    # 0.24.0
+ipykernel>=6.29      # 6.31.0, to run the notebooks
