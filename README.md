@@ -88,6 +88,7 @@ RMSE in Mg/ha on the 3,861,538 scored pixels of the 60 test tiles: pixels with a
 | U-Net, mid fusion (one encoder per sensor) | S1 + S2 | **39.36 ± 0.09** | [36.4, 42.3] |
 | U-Net, late fusion (one U-Net per sensor) | S1 + S2 | 40.54 ± 0.21 | [37.5, 43.6] |
 | U-Net decoder on a ResNet-18 encoder | S1 + S2 | 40.47 ± 0.19 | [37.4, 43.6] |
+| Same, encoder pretrained on ImageNet | S1 + S2 | 40.15 ± 0.05 | [37.1, 43.2] |
 | U-Net, Huber loss | S1 + S2 | 41.14 ± 0.47 | [38.0, 44.3] |
 
 - **Ensemble.** Averaging the maps of the three mid-fusion seeds gives 38.73.
