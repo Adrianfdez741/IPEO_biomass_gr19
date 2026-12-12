@@ -1,5 +1,6 @@
-# Python 3.10 or newer. Tested with Python 3.13 and the versions in brackets (laptop, CPU),
+# Python 3.10 or newer. Tested with Python 3.13 and the versions noted on each line (laptop, CPU),
 # and with Python 3.10.4 on SCITAS izar (numpy 2.2.6, scipy 1.15.3, tifffile 2025.5.10, CUDA builds of torch).
+# requirements-lock.txt pins the laptop versions of these packages and of all their dependencies.
 numpy>=1.26          # 2.3.4
 pandas>=2.1          # 2.3.3
 scipy>=1.11          # 1.16.2

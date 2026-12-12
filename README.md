@@ -30,6 +30,8 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+`requirements.txt` sets only minimum versions, so it installs the newest ones. For the exact versions behind the saved notebook outputs, run `pip install -r requirements-lock.txt` instead (Python 3.11 or newer).
+
 **Data.** Use the course's subset of BioMassters (ENV-540, deep learning project 2), linked from the project description. Download `AGB_training_set.zip` (396 MB) and `AGB_test_set.zip` (101 MB) and unzip them in the repository root, so that it holds `AGB_training_set/` and `AGB_test_set/`, each with its `metadata.csv` and one folder per tile.
 
 ## Running
@@ -103,7 +105,7 @@ RMSE in Mg/ha on the 3,861,538 scored pixels of the 60 test tiles: pixels with a
   - `project.ipynb` covers the classical models.
   - `deep_learning.ipynb` covers paired differences between models, errors per biomass range, maps, clouds, errors on the mean biomass of whole tiles, compute cost, and which band groups the U-Net uses and needs.
 - **Saved outputs.** Both notebooks are saved with their outputs. `cache/` (0.7 GB) and `runs/` (1.3 GB) are not in the repository; the commands above re-create them. The release `runs-2026-12-11` holds the part of `runs/` that the notebook reads.
-- **Reproducing the numbers.** Re-running `deep_learning.ipynb` on the same saved runs gives the same numbers. Retraining gives them only approximately:
+- **Reproducing the numbers.** With the versions in `requirements-lock.txt`, `biomass.data`, `biomass.baseline` and both notebooks give exactly the saved numbers and figures; only the timings change (tested on a Windows laptop). With newer versions, the Random Forests move in the second decimal and the figures shift by a few pixels. Retraining the networks gives their numbers only approximately:
   - every run is seeded, but the GPU kernels are not forced to be deterministic;
   - CPU and GPU arithmetic differ.
 
