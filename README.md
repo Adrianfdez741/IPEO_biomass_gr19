@@ -30,7 +30,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Put the two dataset folders in the repository root: `AGB_training_set/` and `AGB_test_set/`, each with its `metadata.csv` and one folder per tile.
+**Data.** Use the course's subset of BioMassters (ENV-540, deep learning project 2), linked from the project description. Download `AGB_training_set.zip` (396 MB) and `AGB_test_set.zip` (101 MB) and unzip them in the repository root, so that it holds `AGB_training_set/` and `AGB_test_set/`, each with its `metadata.csv` and one folder per tile.
 
 ## Running
 
@@ -47,7 +47,14 @@ Every command runs from the repository root.
    python -m biomass.benchmark         # compute cost on an otherwise idle machine (runs/benchmark.csv)
    ```
 
-   Then run `deep_learning.ipynb` from top to bottom (about 6 minutes on a laptop CPU). It trains nothing: it reads `runs/`.
+   Then run `deep_learning.ipynb` from top to bottom (about 8 minutes on a laptop CPU). It trains nothing: it reads `runs/`.
+
+   **Without training:** download `runs.zip` (515 MB) from the release [runs-2026-12-11](https://github.com/Adrianfdez741/IPEO_biomass_gr19/releases/tag/runs-2026-12-11) and unzip it in the repository root. It creates `runs/` with everything the notebook reads:
+   - the results, logs and validation and test maps of all 46 models;
+   - the compute benchmark;
+   - the weights of the three `unet_S1S2` runs.
+
+   Then run only `python -m biomass.data` and the notebook.
 
 On a laptop CPU one U-Net takes about half an hour, so the whole list takes about a day. `python -m biomass.experiments run --match unet_S1S2` trains a subset, and every run can be started on its own:
 
@@ -94,5 +101,10 @@ RMSE in Mg/ha on the 3,861,538 scored pixels of the 60 test tiles: pixels with a
 - **Ensemble.** Averaging the maps of the three mid-fusion seeds gives 38.73.
 - **Notebooks.**
   - `project.ipynb` covers the classical models.
-  - `deep_learning.ipynb` covers paired differences between models, errors per biomass range, maps, clouds, compute cost, and which band groups the U-Net uses and needs.
-- **Saved outputs.** Both notebooks are saved with their outputs. `cache/` and `runs/` are not in the repository (about 1 GB); the commands above re-create them.
+  - `deep_learning.ipynb` covers paired differences between models, errors per biomass range, maps, clouds, errors on the mean biomass of whole tiles, compute cost, and which band groups the U-Net uses and needs.
+- **Saved outputs.** Both notebooks are saved with their outputs. `cache/` (0.7 GB) and `runs/` (1.3 GB) are not in the repository; the commands above re-create them. The release `runs-2026-12-11` holds the part of `runs/` that the notebook reads.
+- **Reproducing the numbers.** Re-running `deep_learning.ipynb` on the same saved runs gives the same numbers. Retraining gives them only approximately:
+  - every run is seeded, but the GPU kernels are not forced to be deterministic;
+  - CPU and GPU arithmetic differ.
+
+  For example, the stacked U-Net with seed 0 scored 40.19 when trained on a laptop CPU and 40.24 on an izar GPU, well within the spread between seeds.
